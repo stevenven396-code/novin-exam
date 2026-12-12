@@ -43,3 +43,18 @@ npm run dev
 ## Security note
 
 This is a browser-based PWA, not a native lockdown browser. It cannot guarantee prevention of screenshots, operating-system app switching, external AI use, or use of another device. Do not use for high-stakes exams until the Supabase policies, server functions, recovery behavior and complete student/teacher workflows have been independently tested.
+
+
+## Teacher ID login
+
+Teacher accounts sign in with a unique teacher ID and their existing Supabase Auth password/PIN. The ID is only an identifier; the PIN is verified by Supabase Auth.
+
+For an existing teacher profile, assign an ID in the Supabase SQL Editor:
+
+```sql
+update public.profiles
+set teacher_code = 'NV-TEACHER-01'
+where id = 'TEACHER_AUTH_USER_UUID' and role = 'teacher';
+```
+
+Deploy the `teacher-login` Edge Function as well as `create-student`. The function resolves the teacher ID server-side and never exposes the teacher email to the browser.
