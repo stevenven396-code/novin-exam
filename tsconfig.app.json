@@ -16,5 +16,5 @@
     "noUnusedLocals": false,
     "noUnusedParameters": false
   },
-  "include": ["./*.ts", "./*.tsx"]
+  "include": ["App.tsx", "main.tsx", "supabase.ts", "types.ts", "vite-env.d.ts"]
 }
