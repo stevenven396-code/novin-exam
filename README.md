@@ -4,31 +4,32 @@ PWA examination portal for Novin Language Institute. Built with React, TypeScrip
 
 ## Publish on GitHub Pages
 
-1. Upload the contents of this project folder to the root of `stevenven396-code/novin-exam` on the `main` branch.
-2. In the repository, open **Settings → Secrets and variables → Actions → New repository secret** and add:
+1. Open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+2. Optionally add these repository Actions secrets for a fully connected app:
    - `VITE_SUPABASE_URL` — the Project URL from Supabase → Project Settings → API.
    - `VITE_SUPABASE_ANON_KEY` — the publishable/anon key from the same page.
-3. Open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
-4. Open the **Actions** tab. The `Build and deploy NOVIN EXAM` workflow should run automatically. When it succeeds, the site will be at `https://stevenven396-code.github.io/novin-exam/`.
+3. Push to `main` or manually run **Actions → Build and deploy NOVIN EXAM → Run workflow**.
 
-The workflow runs `npm install` because this source bundle does not include a package lock file. Future commits to `main` trigger a new deployment.
+The workflow builds and deploys the frontend even when Supabase credentials have not yet been added. In that case, the live page displays the first-time configuration screen; authentication and exam workflows remain unavailable until Supabase is configured.
 
-## Supabase setup is still required
+The published URL is `https://stevenven396-code.github.io/novin-exam/`.
 
-Before the app can authenticate students or teachers:
+## Supabase setup
 
 1. Create a Supabase project.
 2. Run `supabase/migrations/001_initial.sql` in the Supabase SQL Editor.
-3. Create the teacher Auth account and matching teacher profile as described below.
-4. Deploy the `create-student` Edge Function using the Supabase CLI. Keep the service-role key inside Supabase only; never add it to GitHub or frontend variables.
-5. Add the deployed site's URL to Supabase Auth's allowed redirect/site URL configuration as appropriate.
-
-Create the teacher profile after creating the teacher user in Supabase Auth:
+3. Create the teacher Auth account and matching teacher profile:
 
 ```sql
 insert into public.profiles (id, role, display_name)
 values ('TEACHER_AUTH_USER_UUID', 'teacher', 'Novin Administrator');
 ```
+
+4. Deploy the student-creation Edge Function from `supabase/functions/create-student/index.ts` using the Supabase CLI.
+5. Add the Supabase Project URL and publishable/anon key as GitHub Actions repository secrets named `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+6. Add the deployed site's URL to Supabase Auth's allowed site URL configuration as appropriate.
+
+Keep the Supabase service-role key inside Supabase only. Never put it in GitHub or frontend environment variables.
 
 ## Local development
 
