@@ -7,9 +7,9 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      // 'prompt': a new deploy never reloads a student mid-exam; it applies once the app is reopened.
+      // A new deploy never reloads a student mid-exam; it applies once the app is reopened.
       registerType: 'prompt',
-      includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
+      includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'],
       manifest: {
         name: 'Novin Exam - Online Assessment Platform',
         short_name: 'Novin Exam',
@@ -21,12 +21,12 @@ export default defineConfig({
         start_url: '/novin-exam/',
         scope: '/novin-exam/',
         icons: [
-          { src: '/novin-exam/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: '/novin-exam/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: '/novin-exam/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+          { src: '/novin-exam/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/novin-exam/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/novin-exam/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
         ]
       },
-      // App shell only. Supabase/API responses are intentionally NOT cached (exam data must be fresh and per-user).
+      // Do not cache Supabase/API responses; exam data must remain fresh and user-specific.
       workbox: { globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'], navigateFallbackDenylist: [/^\/auth\//, /^\/rest\//] },
       devOptions: { enabled: false }
     })
